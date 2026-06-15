@@ -1,0 +1,127 @@
+/* 1. Баштапкы жөндөөлөр (Reset & Base Styles) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+/* 2. Контейнер жана Башкы тексттер */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #718096;
+    margin-bottom: 50px;
+}
+
+/* 3. CSS Grid - Адаптивдүүлүктүн өзөгү */
+.card-grid {
+    display: grid;
+    /* Экрандын көлөмүнө жараша автоматтык түрдө мамычаларды (columns) түзөт */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* 4. Карточканын Стили (Идеалдуу Дизайн) */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px); /* Айнек эффекти */
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Ховер (чычканды үстүнө алып келгендеги) эффект */
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+}
+
+/* Иконкалардын стили */
+.card-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-icon {
+    transform: rotate(360deg);
+}
+
+/* Карточканын ичиндеги тексттер */
+.card-title {
+    font-size: 1.3rem;
+    color: #1a202c;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Текст кыска болсо да топчу ылдыйда бир түз сызыкта турат */
+}
+
+/* Топчунун (Button) стили */
+.card-btn {
+    text-decoration: none;
+    color: #764ba2;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+}
+
+.card-btn i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-btn {
+    color: #667eea;
+}
+
+.card:hover .card-btn i {
+    transform: translateX(5px);
+}
